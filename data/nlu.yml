@@ -1,0 +1,690 @@
+version: "3.1"
+# ============================================================================
+# NLU mejorado — CareerBot
+# Orientación vocacional + rama STEM
+# ============================================================================
+
+nlu:
+
+# ============================================================================
+# SALUDOS
+# ============================================================================
+
+- intent: saludar
+  examples: |
+    - hola
+    - holaa
+    - buenas
+    - buenos días
+    - buenas tardes
+    - buenas noches
+    - qué tal
+    - hey
+    - holi
+    - saludos
+    - hola bot
+    - qué onda
+    - cómo estás
+    - ey
+    - hi
+    - buen día
+
+# ============================================================================
+# DESPEDIDA
+# ============================================================================
+
+- intent: despedida
+  examples: |
+    - adiós
+    - hasta luego
+    - nos vemos
+    - chao
+    - hasta pronto
+    - me voy
+    - bye
+    - hasta la próxima
+    - cuídate
+    - me tengo que ir
+    - gracias adiós
+    - hablamos luego
+
+# ============================================================================
+# AFIRMAR
+# ============================================================================
+
+- intent: afirmar
+  examples: |
+    - sí
+    - si
+    - claro
+    - por supuesto
+    - obvio
+    - definitivamente
+    - me encanta
+    - así es
+    - correcto
+    - exacto
+    - sí claro
+    - totalmente
+    - bastante
+    - mucho
+    - sí me gusta
+    - claro que sí
+
+
+# ============================================================================
+# REINICIAR
+# ============================================================================
+
+- intent: reiniciar_test
+  examples: |
+    - reiniciar
+    - reinicia el test
+    - empezar otra vez
+    - quiero repetir el cuestionario
+    - volver a iniciar
+    - nuevo test
+    - quiero comenzar de nuevo
+
+# ============================================================================
+# NEGAR
+# ============================================================================
+
+- intent: denegar
+  examples: |
+    - no
+    - para nada
+    - no me gusta
+    - no realmente
+    - negativo
+    - jamás
+    - nunca
+    - no me interesa
+    - en absoluto
+    - no mucho
+    - la verdad no
+    - no gracias
+
+# ============================================================================
+# TAL VEZ
+# ============================================================================
+
+- intent: tal_vez
+  examples: |
+    - tal vez
+    - quizás
+    - quizá
+    - más o menos
+    - no estoy seguro
+    - no estoy segura
+    - puede ser
+    - depende
+    - regular
+    - así así
+    - no sé
+    - todavía no estoy seguro
+
+# ============================================================================
+# INICIAR TEST
+# ============================================================================
+
+- intent: iniciar_cuestionario
+  examples: |
+    - quiero orientación vocacional
+    - ayúdame a elegir carrera
+    - no sé qué estudiar
+    - quiero un test vocacional
+    - recomiéndame una carrera
+    - quiero saber qué carrera estudiar
+    - empecemos el cuestionario
+    - inicia el test
+    - quiero hacer el test
+    - dime qué carrera me conviene
+    - estoy indeciso con la carrera
+    - ayúdame a decidir mi carrera
+    - no sé qué carrera elegir
+    - quiero encontrar mi carrera ideal
+    - necesito orientación
+    - quiero ayuda para elegir universidad
+
+# ============================================================================
+# AYUDA
+# ============================================================================
+
+- intent: pedir_ayuda
+  examples: |
+    - ayuda
+    - necesito ayuda
+    - cómo funciona esto
+    - qué puedes hacer
+    - explícame
+    - no entiendo
+    - cómo me ayudas
+    - qué haces
+    - cómo usar el bot
+    - qué debo responder
+    - cómo funciona el test
+    - qué tengo que hacer
+
+# ============================================================================
+# BOT CHALLENGE
+# ============================================================================
+
+- intent: bot_challenge
+  examples: |
+    - eres un bot
+    - eres humano
+    - con quién hablo
+    - quién eres
+    - eres una persona real
+    - esto es un robot
+    - quién me responde
+
+# ============================================================================
+# ÁREA STEM
+# ============================================================================
+
+- intent: elegir_stem
+  examples: |
+    - me gustan más las áreas de ciencia y tecnología
+    - lo mío es STEM
+    - prefiero ingeniería y ciencias exactas
+    - me interesa la tecnología y las matemáticas
+    - quiero algo técnico
+    - me inclino por STEM
+    - ciencia ingeniería y matemáticas
+    - prefiero carreras de ciencias exactas
+    - me gustan las computadoras
+    - me interesa la ingeniería
+    - quiero algo relacionado con tecnología
+    - stem
+    - ingeniería
+    - tecnología
+    - ciencias exactas
+    - computadoras
+    - programación
+    - ciencias
+    - ingeniería y tecnología
+
+
+# ============================================================================
+# ÁREA SALUD
+# ============================================================================
+
+- intent: elegir_salud
+  examples: |
+    - me interesa la salud
+    - quiero algo relacionado con medicina
+    - lo mío es la medicina
+    - me atrae el área de la salud
+    - prefiero biología y salud
+    - me gusta ayudar curando
+    - quiero estudiar algo de salud
+    - me veo en el hospital o clínica
+    - medicina
+    - doctor
+    - enfermería
+    - salud
+    - psicología clínica
+
+# ============================================================================
+# ÁREA HUMANIDADES
+# ============================================================================
+
+- intent: elegir_humanidades
+  examples: |
+    - prefiero humanidades
+    - me interesan las ciencias sociales
+    - lo mío es lo social y humanístico
+    - quiero estudiar algo de letras o sociedad
+    - me atrae el derecho la historia o la psicología
+    - prefiero trabajar con personas e ideas sociales
+    - no me gusta tanto lo técnico prefiero humanidades
+    - me inclino por ciencias sociales y humanidades
+    - derecho
+    - historia
+    - psicología
+    - sociología
+    - ciencias sociales
+
+# ============================================================================
+# OTRO
+# ============================================================================
+
+- intent: elegir_otro
+  examples: |
+    - no lo tengo claro
+    - otra cosa
+    - ninguna de las anteriores
+    - aún no sé
+    - estoy entre varias áreas
+    - no encajo en esas opciones
+    - prefiero no elegir todavía
+    - no estoy seguro del área
+    - no sé todavía
+    - sigo confundido
+
+# ============================================================================
+# ACTIVIDAD ANALÍTICA
+# ============================================================================
+
+- intent: actividad_analitica
+  examples: |
+    - prefiero actividades analíticas
+    - lo mío es lo analítico
+    - me gusta analizar datos y lógica
+    - prefiero razonar y argumentar
+    - me gustan los problemas lógicos
+    - trabajo bien con números y estructuras
+    - me atrae lo analítico y sistemático
+    - lógica
+    - análisis
+    - datos
+    - resolver problemas
+    - matemáticas y lógica
+    - analíticas
+    - analítica
+    - analítico
+    - números
+    - pensamiento lógico
+    - resolver ejercicios
+    - me gusta analizar
+
+# ============================================================================
+# ACTIVIDAD SOCIAL
+# ============================================================================
+
+- intent: actividad_social
+  examples: |
+    - prefiero actividades sociales
+    - me gusta trabajar con gente
+    - lo mío es escuchar y apoyar
+    - prefiero equipos y personas
+    - me motiva lo social
+    - quiero trabajar ayudando a otros directamente
+    - prefiero lo interpersonal
+    - me atrae lo relacionado con personas
+    - ayudar personas
+    - trabajar en equipo
+    - personas
+    - sociales
+    - social
+    - trabajar con personas
+    - convivir
+    - ayudar gente
+    - interacción social
+    - hablar con personas
+    - equipos
+    - gente
+
+# ============================================================================
+# ACTIVIDAD CREATIVA
+# ============================================================================
+
+- intent: actividad_creativa
+  examples: |
+    - prefiero actividades creativas
+    - me gusta crear e inventar
+    - lo mío es la creatividad
+    - prefiero ideas nuevas y diseño
+    - me motiva lo artístico y expresivo
+    - quiero espacio para innovar
+    - prefiero proyectos creativos
+    - me atrae lo creativo y abierto
+    - diseño
+    - creatividad
+    - arte
+    - crear cosas
+    - creativas
+    - creativo
+    - innovar
+    - dibujar
+    - crear
+    - ideas nuevas
+    - expresión artística
+
+# ============================================================================
+# STEM — MATEMÁTICAS
+# ============================================================================
+
+- intent: prefiere_matematicas
+  examples: |
+    - prefiero matemáticas y modelado
+    - lo mío son las matemáticas
+    - me gusta el modelado matemático
+    - prefiero fórmulas y teoría matemática
+    - me encantan las matemáticas
+    - quiero trabajar con modelos y ecuaciones
+    - prefiero estadística y matemáticas
+    - me inclino por el rigor matemático
+    - matemáticas
+    - diría que matemáticas
+    - yo diría que matemáticas
+    - creo que matemáticas
+    - me gustan los números
+    - me interesa matemáticas
+    - probablemente matemáticas
+    - me voy más por matemáticas
+
+# ============================================================================
+# STEM — PROGRAMACIÓN
+# ============================================================================
+
+- intent: prefiere_programacion
+  examples: |
+    - me gusta programar
+    - prefiero escribir código
+    - lo mío es la programación
+    - me encanta el desarrollo de software
+    - prefiero trabajar con código
+    - quiero dedicarme al software
+    - prefiero informática y código
+    - me motiva programar aplicaciones
+    - programación
+    - software
+    - código
+    - crear apps
+    - hacer programas
+    - desarrollo de software
+    - computación
+    - informática
+    - programar
+
+# ============================================================================
+# STEM — CONSTRUCCIÓN / HARDWARE
+# ============================================================================
+
+- intent: prefiere_construir
+  examples: |
+    - prefiero construir cosas físicas
+    - me gusta la mecánica y los sistemas físicos
+    - lo mío es armar prototipos y máquinas
+    - prefiero robótica y hardware
+    - me atrae la ingeniería mecánica aplicada
+    - quiero trabajar con sensores y actuadores
+    - prefiero taller y prototipos
+    - me gusta lo tangible y mecánico
+    - construir
+    - hardware
+    - máquinas
+    - mecánica
+    - robótica
+    - trabajar con máquinas
+    - sistemas físicos
+
+# ============================================================================
+# ABSTRACTO
+# ============================================================================
+
+- intent: estilo_abstracto
+  examples: |
+    - prefiero trabajo abstracto
+    - me gusta la teoría y los algoritmos
+    - lo mío son modelos y abstracción
+    - prefiero pensar en conceptos
+    - me motiva lo teórico
+    - quiero enfoque en modelos y algoritmos
+    - prefiero el lado abstracto
+    - teoría
+    - abstracto
+    - algoritmos
+    - investigación
+    - modelos
+    - teórico
+
+# ============================================================================
+# APLICADO
+# ============================================================================
+
+- intent: estilo_aplicado
+  examples: |
+    - prefiero trabajo aplicado
+    - me gustan proyectos concretos
+    - lo mío es salir al campo y construir
+    - prefiero prototipos y obra aplicada
+    - me motiva lo práctico
+    - quiero ver resultados tangibles
+    - prefiero aplicación directa
+    - aplicado
+    - práctico
+    - proyectos reales
+    - trabajo práctico
+    - construir
+    - campo
+
+# ============================================================================
+# SALUD — PACIENTES
+# ============================================================================
+
+- intent: salud_pacientes
+  examples: |
+    - me gusta tratar pacientes
+    - prefiero atender personas
+    - me interesa trabajar directamente con pacientes
+    - me gusta ayudar personas en hospitales
+    - trato humano
+    - pacientes
+    - atención médica
+    - ayudar enfermos
+    - trabajar con personas enfermas
+
+# ============================================================================
+# SALUD — INVESTIGACIÓN
+# ============================================================================
+
+- intent: salud_investigacion
+  examples: |
+    - me interesa investigar
+    - prefiero laboratorio
+    - me gusta la investigación médica
+    - me interesa la ciencia
+    - trabajar en laboratorio
+    - investigación
+    - análisis clínicos
+    - biotecnología
+    - desarrollar medicamentos
+
+# ============================================================================
+# SALUD — PRESIÓN
+# ============================================================================
+
+- intent: salud_presion
+  examples: |
+    - sí puedo trabajar bajo presión
+    - me adapto bien a situaciones intensas
+    - puedo manejar estrés
+    - me gustan ambientes rápidos
+    - sí me gusta la adrenalina
+    - urgencias
+    - trabajo bajo presión
+    - situaciones críticas
+
+# ============================================================================
+# SALUD — TRANQUILO
+# ============================================================================
+
+- intent: salud_tranquilo
+  examples: |
+    - prefiero ambientes tranquilos
+    - no me gusta tanta presión
+    - prefiero calma
+    - me gusta trabajar con tranquilidad
+    - ambientes relajados
+    - sin estrés
+    - trabajo tranquilo
+
+# ============================================================================
+# HUMANIDADES — COMUNICACIÓN
+# ============================================================================
+
+- intent: humanidades_comunicacion
+  examples: |
+    - me gusta comunicar ideas
+    - me interesa la comunicación
+    - hablar con personas
+    - expresión verbal
+    - medios
+    - redes sociales
+    - comunicación
+    - periodismo
+    - marketing
+    - creación de contenido
+
+# ============================================================================
+# HUMANIDADES — ANÁLISIS SOCIAL
+# ============================================================================
+
+- intent: humanidades_analisis
+  examples: |
+    - me interesa analizar la sociedad
+    - me gusta estudiar comportamiento humano
+    - análisis social
+    - política
+    - sociología
+    - derecho
+    - economía
+    - ciencias políticas
+    - investigación social
+
+# ============================================================================
+# HUMANIDADES — LIDERAZGO
+# ============================================================================
+
+- intent: humanidades_liderazgo
+  examples: |
+    - me gusta liderar equipos
+    - me interesa dirigir personas
+    - liderazgo
+    - tomar decisiones
+    - coordinar personas
+    - dirigir proyectos
+    - gestión de equipos
+
+# ============================================================================
+# HUMANIDADES — CREATIVO SOCIAL
+# ============================================================================
+
+- intent: humanidades_creativo_social
+  examples: |
+    - me gusta crear campañas
+    - creatividad social
+    - diseño y comunicación
+    - publicidad
+    - contenido creativo
+    - marketing creativo
+    - diseño social
+    - innovación social
+
+- intent: trabajo_individual
+  examples: |
+    - individual
+    - trabajar solo
+    - prefiero trabajar solo
+    - me gusta trabajar individualmente
+    - por mi cuenta
+    - solo
+    - autónomo
+    - independencia
+    - individualmente
+    - trabajo individual
+    - me concentro mejor solo
+    - prefiero estar solo
+    - trabajar por separado
+    - autonomía
+
+- intent: trabajo_equipo
+  examples: |
+    - equipo
+    - en equipo
+    - trabajar en equipo
+    - colaborar
+    - me gusta colaborar
+    - prefiero trabajar con personas
+    - trabajo grupal
+    - grupal
+    - con gente
+    - colaboración
+    - equipos
+
+# ============================================================================
+# MOTIVACIÓN — DINERO
+# ============================================================================
+
+- intent: motivacion_dinero
+  examples: |
+    - dinero
+    - ganar dinero
+    - buenos ingresos
+    - tener buenos ingresos
+    - salario alto
+    - ganar bien
+    - estabilidad económica
+    - me interesa ganar bien
+    - ingresos
+    - sueldo alto
+
+# ============================================================================
+# MOTIVACIÓN — IMPACTO
+# ============================================================================
+
+- intent: motivacion_impacto
+  examples: |
+    - ayudar personas
+    - ayudar a otros
+    - impacto social
+    - ayudar gente
+    - hacer una diferencia
+    - apoyar personas
+    - servicio social
+    - contribuir a la sociedad
+    - ayudar
+    - impacto
+
+# ============================================================================
+# MOTIVACIÓN — CREATIVIDAD
+# ============================================================================
+
+- intent: motivacion_creatividad
+  examples: |
+    - crear e innovar
+    - creatividad
+    - innovar
+    - crear cosas
+    - diseño creativo
+    - inventar
+    - ideas nuevas
+    - me gusta innovar
+    - crear
+    - innovación
+
+# ============================================================================
+# ENTORNO — OFICINA
+# ============================================================================
+
+- intent: entorno_oficina
+  examples: |
+    - oficina
+    - computadora
+    - trabajar en oficina
+    - escritorio
+    - ambiente de oficina
+    - trabajo de oficina
+    - oficina y computadora
+    - entorno tranquilo
+    - home office
+
+# ============================================================================
+# ENTORNO — DINÁMICO
+# ============================================================================
+
+- intent: entorno_dinamico
+  examples: |
+    - dinámico
+    - movimiento
+    - campo
+    - trabajo dinámico
+    - salir a campo
+    - ambiente activo
+    - moverme mucho
+    - trabajo práctico
+    - trabajo en exteriores

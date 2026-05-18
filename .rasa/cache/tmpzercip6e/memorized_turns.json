@@ -1,0 +1,17 @@
+{
+  "lookup": {
+    "eJyLrq6NBQAEOAGx": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEqhODGnNCWxqLY2FgAiGxxa": "utter_saludar",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEqhODGnNCWxqJaAKaUlJalF8TDFuE2JBQCOKTcW": "action_listen",
+    "eJydjkEKgDAMBL+SB/iCfkWkhJpDoEZJEy+lf7eingvedmAYdq5tgnoonRGT8S4B6jOi4EYBXshcjKS7Xki7w9LRAhTMvqK2QcXNSOMn/60MvrBwYtSYnMotovLe2nIBkTBXJg==": "formulario_vocacional",
+    "eJydjsEJAzEMBFtxAanArYRDCEUHAp8cZOk+5nqPTZK3Q367MDvsvV+31J/GJyC5VM2pvwMoHpzTpxRpzjrYaGyDER3Vc2pY4oF2LSzhzgZf+F/L4ouokKABBbcJokldKfdqR5RJwlkJac7Kr+rtBcyUeog=": "utter_recomendacion_intro",
+    "eJytj8EJwzAMRVfxAJ3Aq5QghKKAwJaKbOcSsnvtpr0mpfSmj54e+vft4bwCUhXTGLZjAMXMMbxDklJZ91tohb0zoj3WGAqmNqPvfXNmabWywwf+1XLxi6iQoAM1LgNEF7tSLua5pUHCaoQ0ztJ/1EdnZ7LMOr/U0H1u3+qnJxVsnl0=": "action_recommend_career",
+    "eJyt0FEKwzAIBuCr5AA7Qa4yhoh1ICQ6TNKXsrsvabunlu2lb4q/nyT35eU8A1IV0xiWrQDFzDG0WtmhYGoT+vsWWmHvGdHKWmP4Dvrkl7I3SUpfOyqiQoIO1LiMILrYP/JpnlsaSZiNkMZauobe3uxMllmnlYbuuV3D783qjwNA6Mwnn3uOPz5bLKfA": "action_listen",
+    "eJytkEEKAzEIAL+SB/QF+UopIsaCkNXFJHtZ8vcm2722p9wcGEfwee7OByBVMY3h/A6guHEMN2QplbU/QivswxEdWGMQFRJ0oMZliuhifWj/km/zreVpwmGENNfymnSrlR2cyTbWdKVh9NzW5G+4+vMAEDqzL43/+nTisnOShL2/PkrMqGQ=": "utter_despedida",
+    "eJyt0FEKwzAIBuCr5AA7Qa4yhohxICRaTNKX0rsv6QZ7GJQ99E3x9xO8b4vzCkhNTGPY3gUoFo7haV56RheD1QhpTDDvt9Ar+8iKNtYWg6iQoAN1rnN7Luwjdkb31tjBmaywpoOG4bldw3+aw58HgNCZ/VI8Sx3GL5m4Lpwk4X8/+MbPpMcLiwukfg==": "action_listen",
+    "eJyLrq7VUaguKEoti09MLsnMz7NSqIYw4vMSc1OtFKCcnMziktQ8oNrS4tQioJrMPCC3xEohMy8zOTOxKD65NLUYpDCxKDO/tjYWALZyIcE=": "formulario_vocacional",
+    "eJyNjEsKwCAMBa/iAXoCr1JKCCGFgMYSPxvx7lXafbt7A/Nm72Nz/TJugFQkqXf9GaAY2bsXguTCOt2a2aYjOrF4JyokaECV8xLRJI2P5Jks1rBMaImQ1i38TR839dJFIw==": "utter_recomendacion_intro",
+    "eJytzEEKAzEIheGr5AA9Qa4yFBHrgJBoMWY2Ye7epO2+XczOB7/fNs5bGk/nA5BCTHManwMUK+f0HUVasM62N/bZiM4ZOYkKCTpQ57ZCdLHzB7mb115WCYcR0nor19A9gh2cySrr403D9Nz+5e8vdsxqPA==": "action_recommend_career",
+    "eJytzUEKAyEMheGreICewKuUEkKaQkCTEuNsZO5enc6+XczOB38+72O/pfF23gApxDSn8X2AYuWczlGkBetse2OfjeickZOokKADdW4rRBfbf5Av89rLKmEzQlpn5Rq6R7CDM1llfR40TM/tGv4ch78+AEJn9n/xxweQkI5I": "action_listen"
+  }
+}

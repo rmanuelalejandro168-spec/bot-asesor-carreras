@@ -1,0 +1,507 @@
+version: "3.1"
+
+# =============================================================================
+# CAREERBOT AI — DOMAIN PROFESIONAL
+# Orientación vocacional inteligente con perfiles dinámicos
+# =============================================================================
+
+intents:
+  - saludar
+  - despedida
+  - afirmar
+  - denegar
+  - tal_vez
+  - iniciar_cuestionario
+  - pedir_ayuda
+  - bot_challenge
+  - nlu_fallback
+
+  # Áreas principales
+  - elegir_stem
+  - elegir_salud
+  - elegir_humanidades
+  - elegir_otro
+
+  # Estilo de actividades
+  - actividad_analitica
+  - actividad_social
+  - actividad_creativa
+
+  # Preferencias STEM
+  - prefiere_matematicas
+  - prefiere_programacion
+  - prefiere_construir
+
+  # Estilo de trabajo STEM
+  - estilo_abstracto
+  - estilo_aplicado
+
+  # Nuevas preguntas
+  - trabajo_equipo
+  - trabajo_individual
+
+  - motivacion_dinero
+  - motivacion_impacto
+  - motivacion_creatividad
+
+  - entorno_oficina
+  - entorno_dinamico
+
+  # Extras
+  - preguntar_universidades
+  - preguntar_salario
+  - preguntar_dificultad
+  - reiniciar_test
+
+  # Salud
+  - salud_pacientes
+  - salud_investigacion
+  - salud_presion
+  - salud_tranquilo
+
+  # Humanidades
+  - humanidades_comunicacion
+  - humanidades_analisis
+  - humanidades_liderazgo
+  - humanidades_creativo_social
+
+# =============================================================================
+# SLOTS
+# =============================================================================
+
+slots:
+
+  macro_area:
+    type: categorical
+
+    values:
+      - stem
+      - salud
+      - humanidades
+      - otro
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: elegir_stem
+        value: stem
+        conditions:
+          - active_loop: formulario_vocacional
+            requested_slot: macro_area
+
+      - type: from_intent
+        intent: elegir_salud
+        value: salud
+        conditions:
+          - active_loop: formulario_vocacional
+            requested_slot: macro_area
+
+      - type: from_intent
+        intent: elegir_humanidades
+        value: humanidades
+        conditions:
+          - active_loop: formulario_vocacional
+            requested_slot: macro_area
+
+      - type: from_intent
+        intent: elegir_otro
+        value: otro
+        conditions:
+          - active_loop: formulario_vocacional
+            requested_slot: macro_area
+
+
+  tipo_actividad:
+    type: categorical
+
+    values:
+      - analitico
+      - social
+      - creativo
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: actividad_analitica
+        value: analitico
+
+      - type: from_intent
+        intent: actividad_social
+        value: social
+
+      - type: from_intent
+        intent: actividad_creativa
+        value: creativo
+
+
+  estilo_colaboracion:
+    type: categorical
+
+    values:
+      - equipo
+      - individual
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: trabajo_equipo
+        value: equipo
+
+      - type: from_intent
+        intent: trabajo_individual
+        value: individual
+
+
+  motivacion_principal:
+    type: categorical
+
+    values:
+      - dinero
+      - impacto
+      - creatividad
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: motivacion_dinero
+        value: dinero
+
+      - type: from_intent
+        intent: motivacion_impacto
+        value: impacto
+
+      - type: from_intent
+        intent: motivacion_creatividad
+        value: creatividad
+
+
+  entorno_laboral:
+    type: categorical
+
+    values:
+      - oficina
+      - dinamico
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: entorno_oficina
+        value: oficina
+
+      - type: from_intent
+        intent: entorno_dinamico
+        value: dinamico
+
+
+  stem_preferencia:
+    type: categorical
+
+    values:
+      - matematicas
+      - programacion
+      - construccion_fisica
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: prefiere_matematicas
+        value: matematicas
+
+      - type: from_intent
+        intent: prefiere_programacion
+        value: programacion
+
+      - type: from_intent
+        intent: prefiere_construir
+        value: construccion_fisica
+
+
+  stem_estilo_trabajo:
+    type: categorical
+
+    values:
+      - abstracto
+      - aplicado
+
+    influence_conversation: false
+
+    mappings:
+
+      - type: from_intent
+        intent: estilo_abstracto
+        value: abstracto
+
+      - type: from_intent
+        intent: estilo_aplicado
+        value: aplicado
+
+
+  carrera_recomendada:
+    type: text
+
+    influence_conversation: false
+
+    mappings:
+      - type: custom
+
+
+# =============================================================================
+# FORMULARIO
+# =============================================================================
+
+forms:
+
+  formulario_vocacional:
+
+    required_slots:
+      - macro_area
+      - tipo_actividad
+      - estilo_colaboracion
+      - motivacion_principal
+      - entorno_laboral
+      - stem_preferencia
+      - stem_estilo_trabajo
+
+
+# =============================================================================
+# RESPUESTAS
+# =============================================================================
+
+responses:
+
+  utter_saludar:
+
+    - text: |
+        👋 ¡Hola! Soy CareerBot AI.
+
+        Estoy diseñado para ayudarte a descubrir carreras universitarias compatibles con tu personalidad, intereses y estilo de trabajo 🚀
+
+        Puedo ayudarte con:
+        ✅ orientación vocacional
+        ✅ carreras recomendadas
+        ✅ áreas STEM
+        ✅ universidades
+        ✅ dificultad de carreras
+        ✅ consejos académicos
+
+        Para comenzar escribe:
+        👉 "quiero orientación vocacional"
+
+    - text: |
+        🚀 Bienvenido a CareerBot.
+
+        Analizaré tu perfil mediante algunas preguntas rápidas para recomendarte carreras adecuadas para ti.
+
+        Cuando quieras comenzar escribe:
+        👉 "quiero orientación vocacional"
+
+
+  utter_despedida:
+
+    - text: |
+        🎓 ¡Mucho éxito en tu futuro académico!
+
+        Recuerda que elegir carrera es un proceso de descubrimiento. Lo importante es encontrar algo que realmente disfrutes 🚀
+
+
+  utter_pedir_ayuda:
+
+    - text: |
+        🤖 Soy un asistente de orientación vocacional inteligente.
+
+        Analizaré:
+        • tus intereses
+        • cómo te gusta trabajar
+        • tu motivación
+        • el entorno laboral que prefieres
+
+        Después generaré recomendaciones compatibles contigo 🚀
+
+
+  utter_bot_challenge:
+
+    - text: |
+        🤖 Soy CareerBot AI.
+
+        Un asistente virtual desarrollado con Rasa y procesamiento de lenguaje natural.
+
+
+  utter_default:
+
+    - text: |
+        🤔 No entendí completamente tu mensaje.
+
+        Intenta responder usando alguna de las opciones que te mostré 👀
+
+
+  utter_recomendacion_intro:
+
+    - text: |
+        🧠 Perfecto...
+
+        Estoy analizando toda tu información para construir tu perfil vocacional 🚀
+
+
+  utter_ask_macro_area:
+
+    - text: |
+        👀 Empecemos...
+
+        ¿Qué área llama MÁS tu atención?
+
+        🔹 STEM → tecnología, ingeniería, programación, matemáticas
+        🔹 Salud → medicina, bienestar, pacientes
+        🔹 Humanidades → comunicación, psicología, sociedad
+        🔹 Otro / aún no estoy seguro
+
+
+  utter_ask_tipo_actividad:
+
+    - text: |
+        Interesante 👀
+
+        ¿Qué actividades disfrutas más?
+
+        🔹 Analíticas → lógica, datos, resolver problemas
+        🔹 Sociales → trabajar con personas y equipos
+        🔹 Creativas → diseño, innovación, ideas nuevas
+
+
+  utter_ask_estilo_colaboracion:
+
+    - text: |
+        👥 ¿Cómo prefieres trabajar?
+
+        🔹 En equipo → colaboración y comunicación
+        🔹 Individual → autonomía y concentración
+
+
+  utter_ask_motivacion_principal:
+
+    - text: |
+        🚀 ¿Qué te motiva MÁS en una carrera?
+
+        🔹 Tener buenos ingresos
+        🔹 Ayudar personas
+        🔹 Crear e innovar
+
+
+  utter_ask_entorno_laboral:
+
+    - text: |
+        🏢 ¿Qué ambiente laboral te gusta más?
+
+        🔹 Oficina / computadora
+        🔹 Dinámico / movimiento / campo
+
+
+  utter_ask_stem_preferencia:
+
+    - text: |
+        🚀 Veo afinidad por áreas STEM.
+
+        Dentro de ciencia y tecnología...
+
+        ¿Qué te interesa MÁS?
+
+        🔹 Matemáticas y modelado
+        🔹 Programación y software
+        🔹 Construcción, robótica o mecánica
+
+
+  utter_ask_stem_estilo_trabajo:
+
+    - text: |
+        Última pregunta 👀
+
+        ¿Qué estilo de trabajo prefieres?
+
+        🔹 Abstracto → teoría, algoritmos, investigación
+        🔹 Aplicado → proyectos reales, prototipos y práctica
+
+
+  utter_universidades:
+
+    - text: |
+        🎓 Algunas universidades reconocidas son:
+
+        • UNAM
+        • IPN
+        • Tec de Monterrey
+        • UDG
+        • UAM
+
+        También depende de:
+        ✅ presupuesto
+        ✅ ubicación
+        ✅ becas
+        ✅ modalidad presencial o virtual
+
+
+  utter_salarios:
+
+    - text: |
+        💰 Algunas áreas tecnológicas suelen tener salarios competitivos:
+
+        • Ingeniería de Software
+        • Ciencia de Datos
+        • Inteligencia Artificial
+        • Ciberseguridad
+
+        El salario depende de experiencia y especialización 🚀
+
+
+  utter_dificultad:
+
+    - text: |
+        📚 Todas las carreras tienen retos diferentes.
+
+        Algunas requieren:
+        • matemáticas
+        • práctica constante
+        • lectura
+        • habilidades sociales
+
+        Lo importante es encontrar algo que realmente disfrutes.
+
+
+  utter_reiniciar:
+
+    - text: |
+        🔄 Perfecto.
+
+        Reiniciaremos el cuestionario vocacional.
+
+        Escribe:
+        👉 "quiero orientación vocacional"
+
+
+# =============================================================================
+# ACTIONS
+# =============================================================================
+
+actions:
+  - action_recommend_career
+  - validate_formulario_vocacional
+  - action_restart
+
+
+# =============================================================================
+# SESIONES
+# =============================================================================
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

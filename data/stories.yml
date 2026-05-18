@@ -1,0 +1,183 @@
+version: "3.1"
+
+# ============================================================================
+# Historias: caminos STEM (4 carreras distintas) y no STEM.
+# ============================================================================
+
+stories:
+
+  - story: STEM recomienda Ciencia de Datos
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: stem
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - stem_preferencia: matematicas
+      - slot_was_set:
+          - stem_estilo_trabajo: abstracto
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: STEM recomienda Ingeniería Civil
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: stem
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - stem_preferencia: matematicas
+      - slot_was_set:
+          - stem_estilo_trabajo: aplicado
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: STEM recomienda Ingeniería Informática
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: stem
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - stem_preferencia: programacion
+      - slot_was_set:
+          - stem_estilo_trabajo: aplicado
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: STEM recomienda Mecatrónica
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: stem
+      - slot_was_set:
+          - tipo_actividad: creativo
+      - slot_was_set:
+          - stem_preferencia: construccion_fisica
+      - slot_was_set:
+          - stem_estilo_trabajo: aplicado
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Salud recomienda Medicina
+    steps:
+      - intent: saludar
+      - action: utter_saludar
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: salud
+      - slot_was_set:
+          - tipo_actividad: social
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Humanidades analítico recomienda Derecho
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: humanidades
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Humanidades social recomienda Psicología
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: humanidades
+      - slot_was_set:
+          - tipo_actividad: social
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Humanidades creativo recomienda Psicología
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: humanidades
+      - slot_was_set:
+          - tipo_actividad: creativo
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Otro área mensaje de orientación amplia
+    steps:
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: otro
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+
+  - story: Camino feliz saludo y despedida
+    steps:
+      - intent: saludar
+      - action: utter_saludar
+      - intent: iniciar_cuestionario
+      - action: formulario_vocacional
+      - active_loop: formulario_vocacional
+      - slot_was_set:
+          - macro_area: stem
+      - slot_was_set:
+          - tipo_actividad: analitico
+      - slot_was_set:
+          - stem_preferencia: programacion
+      - slot_was_set:
+          - stem_estilo_trabajo: abstracto
+      - slot_was_set:
+          - requested_slot: null
+      - active_loop: null
+      - action: utter_recomendacion_intro
+      - action: action_recommend_career
+      - intent: despedida
+      - action: utter_despedida
